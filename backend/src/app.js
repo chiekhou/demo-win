@@ -1,0 +1,74 @@
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const morgan = require('morgan');
+const path = require('path');
+
+const config = require('./config/app');
+const routes = require('./routes');
+const {
+  errorConverter,
+  errorHandler,
+  notFound,
+  sequelizeErrorHandler,
+  generalLimiter
+} = require('./middlewares');
+
+// Initialize express app
+const app = express();
+
+// Trust proxy (for rate limiting behind reverse proxy)
+app.set('trust proxy', 1);
+
+// Security middleware
+app.use(helmet());
+
+// CORS configuration
+app.use(cors({
+  origin: config.env === 'production' 
+    ? [config.urls.frontend] 
+    : '*',
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'Accept-Language']
+}));
+
+// Request logging
+if (config.env === 'development') {
+  app.use(morgan('dev'));
+} else {
+  app.use(morgan('combined'));
+}
+
+// Body parsing
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+// Static files (uploads)
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+
+// Rate limiting
+app.use(generalLimiter);
+
+// API routes
+app.use(`/api/${config.apiVersion}`, routes);
+
+// Root route
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'Welcome to Annuaire DZ API',
+    version: config.apiVersion,
+    documentation: `/api/${config.apiVersion}/docs`
+  });
+});
+
+// Handle 404
+app.use(notFound);
+
+// Error handling
+app.use(sequelizeErrorHandler);
+app.use(errorConverter);
+app.use(errorHandler);
+
+module.exports = app;
