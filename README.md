@@ -65,26 +65,25 @@ demo-win/
 | ------- | ------------------------------ | ------------------- |
 | POST    | `/api/v1/auth/register`        | Inscription         |
 | POST    | `/api/v1/auth/login`           | Connexion           |
-| POST    | `/api/v1/auth/refresh-token`   | Refresh JWT         |
-| POST    | `/api/v1/auth/forgot-password` | Mot de passe oublié |
+
 
 ### Établissements
 
-| Méthode | Endpoint                          | Description       |
-| ------- | --------------------------------- | ----------------- |
-| GET     | `/api/v1/establishments`          | Liste + recherche |
-| GET     | `/api/v1/establishments/:id`      | Détails           |
-| GET     | `/api/v1/establishments/featured` | À la une          |
-| GET     | `/api/v1/establishments/nearby`   | Proximité         |
+| Méthode | Endpoint                   | Description       |
+| ------- | -------------------------- | ----------------- |
+| GET     | `/establishments`          | Liste + recherche |
+| GET     | `/establishments/:id`      | Détails           |
+| GET     | `/establishments/featured` | À la une          |
+| GET     | `/establishments/nearby`   | Proximité         |
 
 ### Favoris & Avis
 
-| Méthode | Endpoint                             | Description   |
-| ------- | ------------------------------------ | ------------- |
-| POST    | `/api/v1/favorites/:id/toggle`       | Toggle favori |
-| GET     | `/api/v1/favorites`                  | Mes favoris   |
-| POST    | `/api/v1/establishments/:id/reviews` | Ajouter avis  |
-| GET     | `/api/v1/establishments/:id/reviews` | Liste avis    |
+| Méthode | Endpoint                      | Description   |
+| ------- | ----------------------------- | ------------- |
+| POST    | `/favorites/:id/toggle`       | Toggle favori |
+| GET     | `/favorites`                  | Mes favoris   |
+| POST    | `/establishments/:id/reviews` | Ajouter avis  |
+| GET     | `/establishments/:id/reviews` | Liste avis    |
 
 ## 📦 Technologies
 
@@ -178,6 +177,6 @@ Projet privé - Tous droits réservés © 2025
 
 ## 👨‍💻 Auteur
 
-**Chiekhou Traoré ** - Développeur Full-Stack
+**Chiekhou Traoré ** - Ingénieur Web
 
 ---
