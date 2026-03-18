@@ -6,17 +6,9 @@ Application mobile d'annuaire pour trouver des établissements : restaurants, h�
 
 ---
 
-## 📱 Aperçu
+## 📱 Démo
 
-| Accueil      | Recherche | Détails | Profil     |
-| ------------ | --------- | ------- | ---------- |
-| Fond vert 🟢 | Filtres   | Avis ⭐ | Favoris ❤️ |
-
-**Couleurs du drapeau :**
-
-- 🟢 Vert `#006233` - Couleur principale
-- 🔴 Rouge `#D21034` - Accents
-- ⚪ Blanc `#FFFFFF` - Surfaces
+🎥 **Vidéo de démonstration** : [Voir la démo](https://drive.google.com/file/d/1pETDT_6yoLW48F8aAIHFGEkj8q8Q9qcA/view?usp=drive_link)
 
 ---
 
